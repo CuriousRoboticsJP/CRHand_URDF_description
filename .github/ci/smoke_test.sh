@@ -28,9 +28,9 @@ launch_pid=$!
 result=0
 fail() { echo "FAIL: $*"; result=1; }
 # is_active <controller>: the controller's line in controllers.txt says active
-# (and not inactive; the state may be wrapped in colour codes).
+# (and not inactive). Colour codes are removed first; Humble prints them.
 is_active() {
-  grep -E "^ *$1 " controllers.txt | grep -v inactive | grep -q active
+  sed 's/\x1b\[[0-9;]*m//g' controllers.txt | grep -E "^ *$1 " | grep -v inactive | grep -q active
 }
 
 if [ "$mode" = display ]; then
