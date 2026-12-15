@@ -1,26 +1,43 @@
 controller_manager:
   ros__parameters:
     update_rate: 1000
+    # Controller types are declared here as well so the file works on both
+    # Humble and Jazzy spawners.
+    joint_trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
 joint_trajectory_controller:
   ros__parameters:
     type: joint_trajectory_controller/JointTrajectoryController
+    # The 10 servo-driven joints. The spring-loaded passive joints of the
+    # middle, ring and little fingers are not commanded.
     joints:
+      - Revolute 19
+      - Revolute 20
+      - Revolute 21
+      - Revolute 22
+      - Revolute 23
+      - Revolute 24
+      - Revolute 25
+      - Revolute 26
+      - Revolute 27
+      - Revolute 28
     command_interfaces:
       - position
-      - velocity
     state_interfaces:
       - position
       - velocity
     state_publish_rate: 200.0
     action_monitor_rate: 20.0
     allow_partial_joints_goal: True
-    deduce_states_from_derivatives: True
     open_loop_control: False
     allow_integration_in_goal_trajectories: True
     constraints:
       stopped_velocity_tolerance: 0.01
       goal_time: 0.0
+
 joint_state_broadcaster:
   ros__parameters:
-    state_publish_rate: 500.0
     type: joint_state_broadcaster/JointStateBroadcaster
