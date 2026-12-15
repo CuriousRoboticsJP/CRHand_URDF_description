@@ -46,8 +46,10 @@ To drive the real hand, see
 ## Online URDF checker
 
 [docs/checker](docs/checker/index.html) is a web page that shows this URDF in
-3D. It has one slider per actuator and per joint, and shows joint axes, link
-frames and centres of mass. It reads `meshes/` directly, plus
+3D for customers. It has one slider per actuator and per joint, and shows
+joint axes, link frames and centres of mass. It shows Japanese when the browser
+language is Japanese and English otherwise; add `?lang=ja` or `?lang=en` to
+the URL to choose. It reads `meshes/` directly, plus
 `docs/checker/robot.urdf` and `docs/checker/linkage.json`. After changing the
 URDF or the linkage tables, regenerate those two files:
 

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CR Hand URDF チェッカー</title>
+<title>CR Hand URDF Checker</title>
 <meta name="description" content="Interactive 3D checker for the Curious Robotics CR Hand URDF: move the six actuators and see every joint and linkage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
@@ -44,53 +44,33 @@ aside h2{font-size:20px;margin:0 0 8px}
 .j.p label{color:var(--red);font-weight:600}.j.p input{accent-color:var(--red)}
 </style>
 <header>
-<h1>CR Hand URDF チェッカー</h1>
-<p>13関節のURDF（アクチュエータ駆動10＋パッシブ3）をブラウザで動かして確認できるビューアです。6本のリニアアクチュエータのストローク（0〜20 mm）で、閉リンク機構ごと指と親指が動く様子と、各関節の軸・リンク座標系を確認できます。濃緑はアクチュエータ本体・ロッド・カップラです。<span style="color:var(--red)">赤</span>はバネ付きパッシブ関節と、それで動く指の付け根部品です。</p>
+<h1 data-i="title"></h1>
+<p data-i="intro"></p>
 </header>
 <div class="wrap">
 <div>
-<div id="stage"><div id="load">読み込み中…</div></div>
+<div id="stage"><div id="load" data-i="loading"></div></div>
 <div class="tools">
-<button id="b0">すべて0</button>
-<button id="bRest">パッシブを外転位置（2/4/6°）</button>
-<button id="bGrip">握り</button>
-<label class="tog"><input type="checkbox" id="cAxis" checked>関節軸</label>
-<label class="tog"><input type="checkbox" id="cFrame">リンク座標系</label>
-<label class="tog"><input type="checkbox" id="cCom">重心</label>
-<label class="tog"><input type="checkbox" id="cGhost">半透明</label>
+<button id="b0" data-i="b0"></button>
+<button id="bRest" data-i="bRest"></button>
+<button id="bGrip" data-i="bGrip"></button>
+<label class="tog"><input type="checkbox" id="cAxis" checked><span data-i="axes"></span></label>
+<label class="tog"><input type="checkbox" id="cFrame"><span data-i="frames"></span></label>
+<label class="tog"><input type="checkbox" id="cCom"><span data-i="com"></span></label>
+<label class="tog"><input type="checkbox" id="cGhost"><span data-i="ghost"></span></label>
 </div>
 </div>
 <aside>
-<h2>アクチュエータ</h2>
-<label class="tog" style="margin:4px 0 6px"><input type="checkbox" id="cCouple" checked>ストロークで全関節を連動</label>
+<h2 data-i="acts"></h2>
+<label class="tog" style="margin:4px 0 6px"><input type="checkbox" id="cCouple" checked><span data-i="couple"></span></label>
 <div id="acts"></div>
-<h2 style="margin-top:18px">関節</h2>
+<h2 style="margin-top:18px" data-i="joints"></h2>
 <div id="joints"></div>
 </aside>
 </div>
-<style>
-.info{max-width:1240px;margin:28px auto 40px;padding:0 16px}
-.info h2{font-size:24px;margin-bottom:10px}
-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-th,td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-weight:600;color:var(--mute)}
-td.p{color:var(--red);font-weight:600}
-.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 28px;padding:0;list-style:none}
-.checks li{border-top:3px solid var(--blue);padding:10px 0 0}
-.checks b{display:block;font-size:22px;font-family:Literata,serif}
-.checks span{color:var(--mute);font-size:14px}
-</style>
-<section class="info">
-<h2>見るべきポイント</h2>
-<ul class="checks" id="checks"></ul>
-<h2>関節一覧（URDFから読み取り）</h2>
-<div class="scroll"><table><thead><tr><th>関節</th><th>種類</th><th>親 → 子</th><th>原点 xyz [mm]</th><th>rpy [°]</th><th>軸</th><th>範囲</th></tr></thead><tbody id="jt"></tbody></table></div>
-<h2 style="margin-top:28px">リンク一覧</h2>
-<div class="scroll"><table><thead><tr><th>リンク</th><th>質量 [g]</th><th>重心 xyz [mm]</th><th>メッシュ</th></tr></thead><tbody id="lt"></tbody></table></div>
-</section>
 <footer style="max-width:1240px;margin:0 auto 40px;padding:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)">
 <p style="margin:0 0 4px">CR Hand URDF: <a href="https://github.com/CuriousRoboticsJP/CRHand_URDF_description" style="color:var(--blue)">github.com/CuriousRoboticsJP/CRHand_URDF_description</a></p>
-<p style="margin:0">3D models: CC BY-NC 4.0, with an additional permission for CR Hand owners to use them commercially. Code: Apache-2.0. &copy; Curious Robotics Inc.</p>
+<p style="margin:0"><span data-i="license"></span> &copy; Curious Robotics Inc.</p>
 </footer>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -103,8 +83,30 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const deg=r=>r*180/Math.PI, rad=d=>d*Math.PI/180;
 const nums=s=>(s||'0 0 0').trim().split(/\s+/).map(Number);
+
+// language: ?lang=ja|en, otherwise the browser language
+const LANG=(new URLSearchParams(location.search).get('lang')||(navigator.languages||[navigator.language||'en']).join(',')).toLowerCase().startsWith('ja')?'ja':'en';
+const STR={
+ ja:{title:'CR Hand URDF チェッカー',
+  intro:'CR HandのURDF（ROS 2用のロボットモデル）をブラウザで動かして、ハンドの構造を確認できます。6本のリニアアクチュエータのストローク（0〜20 mm）を変えると、各指と親指が実機と同じリンク機構で動きます。色の意味：青＝指のリンク、濃緑＝アクチュエータ本体・ロッド・カップラ、赤＝バネ入りの付け根関節で開閉する部分、グレー＝手のひら。マウスのドラッグで回転、ホイールで拡大・縮小できます。',
+  loading:'読み込み中…',meshes:'メッシュ',loaded:'読み込み完了',failed:'メッシュの読み込みに失敗: ',
+  b0:'すべて0',bRest:'付け根を開いた位置（2/4/6°）',bGrip:'握る',axes:'関節軸',frames:'リンク座標系',com:'重心',ghost:'半透明',
+  acts:'アクチュエータ',couple:'ストロークで全関節を連動',joints:'関節',stroke:'ストローク',dep:'リンク機構（ストロークで決まる関節）',
+  fingers:{thumb:'親指',index:'示指',middle:'中指',ring:'薬指',little:'小指'},base:'付け根',
+  license:'3Dモデル：CC BY-NC 4.0（CR Hand購入者は商用利用可）。コード：Apache-2.0。'},
+ en:{title:'CR Hand URDF Checker',
+  intro:'Move the CR Hand URDF (the robot model for ROS 2) in your browser to see how the hand is built. Change the stroke (0–20 mm) of the six linear actuators, and the fingers and thumb move through the same linkages as on the real hand. Colours: blue = finger links, dark green = actuator bodies, rods and couplers, red = parts that the spring-loaded base joints swing, grey = palm. Drag to rotate and use the mouse wheel to zoom.',
+  loading:'Loading…',meshes:'Meshes',loaded:'Loaded',failed:'Could not load mesh: ',
+  b0:'All to 0',bRest:'Bases spread (2/4/6°)',bGrip:'Grip',axes:'Joint axes',frames:'Link frames',com:'Centres of mass',ghost:'See-through',
+  acts:'Actuators',couple:'Move all joints with the strokes',joints:'Joints',stroke:'stroke',dep:'Linkage (set by the actuator strokes)',
+  fingers:{thumb:'Thumb',index:'Index',middle:'Middle',ring:'Ring',little:'Little'},base:'base',
+  license:'3D models: CC BY-NC 4.0, with an additional permission for CR Hand owners to use them commercially. Code: Apache-2.0.'}
+}[LANG];
+document.documentElement.lang=LANG;document.title=STR.title;
+for(const e of document.querySelectorAll('[data-i]'))e.textContent=STR[e.dataset.i];
+const F=STR.fingers;
 const PASSIVE_LINKS=['link3_0_1','link4_0_1','link5_0_1'];
-const LABEL={'Revolute 28':'親指 CM','Revolute 27':'親指 MCP','Revolute 20':'示指 MP','Revolute 19':'示指 PIP','Revolute 29':'中指 付け根','Revolute 22':'中指 MP','Revolute 21':'中指 PIP','Revolute 30':'薬指 付け根','Revolute 24':'薬指 MP','Revolute 23':'薬指 PIP','Revolute 31':'小指 付け根','Revolute 26':'小指 MP','Revolute 25':'小指 PIP'};
+const LABEL={'Revolute 28':F.thumb+' CM','Revolute 27':F.thumb+' MCP','Revolute 20':F.index+' MP','Revolute 19':F.index+' PIP','Revolute 29':F.middle+' '+STR.base,'Revolute 22':F.middle+' MP','Revolute 21':F.middle+' PIP','Revolute 30':F.ring+' '+STR.base,'Revolute 24':F.ring+' MP','Revolute 23':F.ring+' PIP','Revolute 31':F.little+' '+STR.base,'Revolute 26':F.little+' MP','Revolute 25':F.little+' PIP'};
 const ORDER=Object.keys(LABEL);
 
 const stage=$('stage');
@@ -176,22 +178,22 @@ for(const [n,L] of Object.entries(links)){
     geo.computeVertexNormals();
     const mat=n===rootLink?matN:PASSIVE_LINKS.includes(n)?matP:isMech(n)?matM:matB;
     const mesh=new THREE.Mesh(geo,mat);mesh.scale.set(...sc);setOrigin(mesh,xyzRpy(v));L.obj.add(mesh);meshList.push(mesh);
-    done++;$('load').textContent=done<total?`メッシュ ${done}/${total}`:'読み込み完了';if(done===total)setTimeout(()=>$('load').style.display='none',1200);draw();
-  },()=>{$('load').textContent='メッシュの読み込みに失敗: '+m.getAttribute('filename');});
+    done++;$('load').textContent=done<total?`${STR.meshes} ${done}/${total}`:STR.loaded;if(done===total)setTimeout(()=>$('load').style.display='none',1200);draw();
+  },()=>{$('load').textContent=STR.failed+m.getAttribute('filename');});
 }
 
 // actuator stroke -> every driven joint (tables measured on the Fusion model; deg / mm)
 const LK=await (await fetch('linkage.json')).json();
 const interp=(T,x,c)=>{if(x<=T[0][0])return T[0][c];for(let i=1;i<T.length;i++)if(x<=T[i][0]){const a=T[i-1],b=T[i],t=(x-a[0])/(b[0]-a[0]);return a[c]+t*(b[c]-a[c]);}return T[T.length-1][c];};
 const fj=(f,mp,pip)=>[mp,pip,f+'_coupler',f+'_actuator_swing',f+'_actuator_slide'];
-const ACTS=[['示指','finger',fj('index','Revolute 20','Revolute 19')],['中指','finger',fj('middle','Revolute 22','Revolute 21')],['薬指','finger',fj('ring','Revolute 24','Revolute 23')],['小指','finger',fj('little','Revolute 26','Revolute 25')],
-  ['親指 CM','thumb_cm',['Revolute 28','thumb_cm_actuator_swing','thumb_cm_actuator_slide']],['親指 MCP','thumb_mcp',['Revolute 27','thumb_mcp_actuator_swing','thumb_mcp_actuator_slide']]];
+const ACTS=[[F.index,'finger',fj('index','Revolute 20','Revolute 19')],[F.middle,'finger',fj('middle','Revolute 22','Revolute 21')],[F.ring,'finger',fj('ring','Revolute 24','Revolute 23')],[F.little,'finger',fj('little','Revolute 26','Revolute 25')],
+  [F.thumb+' CM','thumb_cm',['Revolute 28','thumb_cm_actuator_swing','thumb_cm_actuator_slide']],[F.thumb+' MCP','thumb_mcp',['Revolute 27','thumb_mcp_actuator_swing','thumb_mcp_actuator_slide']]];
 const DRIVEN=new Set(ACTS.flatMap(a=>a[2]));
 const stroke=ACTS.map(()=>0);
 // sliders
 const movable=ORDER.filter(n=>joints[n]);
 for(const n of Object.keys(joints))if(!movable.includes(n)&&joints[n].type!=='fixed')movable.push(n);
-const fingerOf=n=>LABEL[n]?LABEL[n].split(' ')[0]:'リンク機構（ストロークで決まる従属関節）';
+const fingerOf=n=>LABEL[n]?LABEL[n].split(' ')[0]:STR.dep;
 const isP=n=>joints[n].type==='prismatic';
 let html='',last='';
 for(const n of movable){
@@ -206,7 +208,7 @@ function setQ(n,v){const j=joints[n],i=movable.indexOf(n),el=$('s'+i);v=Math.min
   el.value=v;$('o'+i).textContent=v.toFixed(1)+(isP(n)?' mm':'°');}
 movable.forEach((n,i)=>$('s'+i).addEventListener('input',e=>{setQ(n,+e.target.value);draw();}));
 const REST={'Revolute 29':2,'Revolute 30':4,'Revolute 31':6};
-$('acts').innerHTML=ACTS.map(([f],i)=>`<div class="j a"><label for="a${i}">${f} ストローク</label><output id="ao${i}">0.0 mm</output><input type="range" id="a${i}" min="0" max="20" step="0.1" value="0"></div>`).join('');
+$('acts').innerHTML=ACTS.map(([f],i)=>`<div class="j a"><label for="a${i}">${esc(f)} ${STR.stroke}</label><output id="ao${i}">0.0 mm</output><input type="range" id="a${i}" min="0" max="20" step="0.1" value="0"></div>`).join('');
 function applyStroke(i){const [,key,names]=ACTS[i],T=LK[key];$('a'+i).value=stroke[i];let t=stroke[i].toFixed(1)+' mm';
   if($('cCouple').checked){names.forEach((n,c)=>setQ(n,interp(T,stroke[i],c+1)));
     t+=key==='finger'?` → MP ${interp(T,stroke[i],1).toFixed(1)}° / PIP ${interp(T,stroke[i],2).toFixed(1)}°`:` → ${interp(T,stroke[i],1).toFixed(1)}°`;}
@@ -224,26 +226,6 @@ $('cFrame').addEventListener('change',e=>{frameGroup.forEach(a=>a.visible=e.targ
 $('cCom').addEventListener('change',e=>{comGroup.forEach(a=>a.visible=e.target.checked);draw();});
 $('cGhost').addEventListener('change',e=>{mats.forEach(m=>{m.transparent=e.target.checked;m.opacity=e.target.checked?0.35:1;m.depthWrite=!e.target.checked;m.needsUpdate=true;});draw();});
 lockSliders();
-// tables
-const f1=x=>(Math.abs(x)<5e-7?0:x).toFixed(3);
-$('jt').innerHTML=movable.map(n=>{const j=joints[n],p=PASSIVE_LINKS.includes(j.child);
-  const r=j.type==='continuous'?'制限なし':j.type==='prismatic'?`${(j.lo*1000).toFixed(2)} 〜 ${(j.hi*1000).toFixed(2)} mm`:`${deg(j.lo).toFixed(1)} 〜 ${deg(j.hi).toFixed(1)}°`;
-  return `<tr><td class="${p?'p':''}">${esc(n)}<br><small>${esc(LABEL[n]||'')}</small></td><td>${esc(j.type)}</td><td>${esc(j.parent)} → ${esc(j.child)}</td><td>${j.o.xyz.map(v=>f1(v*1000)).join(', ')}</td><td>${j.o.rpy.map(v=>deg(v).toFixed(1)).join(', ')}</td><td>${[j.axis.x,j.axis.y,j.axis.z].map(v=>(Math.abs(v)<1e-9?0:v).toFixed(4)).join(', ')}</td><td>${r}</td></tr>`;}).join('');
-let mtot=0;
-$('lt').innerHTML=Object.entries(links).map(([n,L])=>{const i=L.el.querySelector(':scope>inertial');const m=i?+i.querySelector('mass').getAttribute('value'):0;mtot+=m;
-  const c=i?xyzRpy(i).xyz.map(v=>f1(v*1000)).join(', '):'—';const me=L.el.querySelector('visual mesh');
-  return `<tr><td class="${PASSIVE_LINKS.includes(n)?'p':''}">${esc(n)}</td><td>${(m*1000).toFixed(1)}</td><td>${c}</td><td>${esc(me?me.getAttribute('filename'):'—')}</td></tr>`;}).join('');
-const nMain=ORDER.filter(n=>joints[n]).length,nDep=movable.length-nMain;
-const checks=[
-  [`${nMain}＋${nDep} 関節`,`手の関節13（アクチュエータ駆動10＋パッシブ3）と、アクチュエータ本体・ロッド・カップラの従属関節${nDep}`],
-  ['指: 0→20 mm','MP・PIPが0→90°。10 mmでMP 45.7° / PIP 59.6°。ロッドが本体に出入りし、本体が揺動するか'],
-  ['親指CM: -3.1→93.1°','ストローク0→20 mm。角度はFusion関節値＋90°'],
-  ['親指MCP: 35.9→87.2°','ストローク0→20 mm。角度はFusion関節値'],
-  ['閉リンクが閉じている','どのストロークでも、ロッド先端のピンがMP側リンク（親指はCm/Mcpリンク）の穴から離れないか'],
-  ['付け根 0〜2/4/6°','0°で示指と平行、上限でFusionの外転姿勢'],
-  [`合計 ${(mtot*1000).toFixed(0)} g`,'一様密度1541 kg/m³で計算。実機の重さと比べてください'],
-];
-$('checks').innerHTML=checks.map(([b,s])=>`<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('');
 draw();
 }
 </script>
