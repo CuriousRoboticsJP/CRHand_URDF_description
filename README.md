@@ -43,6 +43,18 @@ ros2 launch CRHand_URDF_description gazebo.launch.py
 To drive the real hand, see
 [cr_pololu_maestro_servo_node](https://github.com/CuriousRoboticsJP/cr_pololu_maestro_servo_node).
 
+## Online URDF checker
+
+[docs/checker](docs/checker/index.html) is a web page that shows this URDF in
+3D. It has one slider per actuator and per joint, and shows joint axes, link
+frames and centres of mass. It reads `meshes/` directly, plus
+`docs/checker/robot.urdf` and `docs/checker/linkage.json`. After changing the
+URDF or the linkage tables, regenerate those two files:
+
+```bash
+python3 docs/checker/update.py
+```
+
 ## Actuators and closed linkages
 
 Six linear actuators (PQ12, 0 - 20 mm stroke) drive the hand:
