@@ -1,5 +1,7 @@
 # CRHand_URDF_description
 
+[![CI](https://github.com/CuriousRoboticsJP/CRHand_URDF_description/actions/workflows/ci.yml/badge.svg)](https://github.com/CuriousRoboticsJP/CRHand_URDF_description/actions/workflows/ci.yml)
+
 URDF model, RViz view and Gazebo simulation for the Curious Robotics CR Hand
 (5-fingered robotic hand).
 

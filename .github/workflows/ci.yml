@@ -1,0 +1,88 @@
+name: CI
+
+# Builds and tests the package on ROS 2 Jazzy (main target) and Humble, checks
+# the URDF, and starts the RViz and Gazebo launch files under a virtual display.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: ROS 2 ${{ matrix.ros_distro }}
+    runs-on: ubuntu-latest
+    container: ros:${{ matrix.ros_distro }}-ros-base
+    strategy:
+      fail-fast: false
+      matrix:
+        ros_distro: [jazzy, humble]
+    defaults:
+      run:
+        shell: bash
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_X11_NO_MITSHM: '1'
+      LOG_DIR: ${{ github.workspace }}/ci_logs
+    steps:
+      # The job's working directory is the colcon workspace; packages go in src/.
+      - uses: actions/checkout@v4
+        with:
+          path: src/CRHand_URDF_description
+
+      - name: Install dependencies
+        run: |
+          apt-get update
+          rosdep update --rosdistro "$ROS_DISTRO"
+          rosdep install --from-paths src --ignore-src -y --rosdistro "$ROS_DISTRO"
+          # Tools for the checks below (check_urdf, ros2 control, virtual display)
+          apt-get install -y liburdfdom-tools "ros-$ROS_DISTRO-ros2controlcli" xvfb
+
+      - name: Build
+        run: |
+          source /opt/ros/$ROS_DISTRO/setup.bash
+          colcon build --event-handlers console_cohesion+
+
+      - name: Test
+        run: |
+          source /opt/ros/$ROS_DISTRO/setup.bash
+          colcon test --event-handlers console_cohesion+
+          colcon test-result --verbose
+
+      - name: Check the URDF
+        run: |
+          source install/setup.bash
+          share=$(ros2 pkg prefix --share CRHand_URDF_description)
+          for fix in false true; do
+            echo "== fix_to_world:=$fix"
+            xacro "$share/urdf/CRHand_URDF.xacro" fix_to_world:=$fix > "urdf_fix_$fix.urdf"
+            check_urdf "urdf_fix_$fix.urdf"
+          done
+
+      - name: Check the launch files
+        run: |
+          source install/setup.bash
+          ros2 launch CRHand_URDF_description display.launch.py --print > /dev/null
+          ros2 launch CRHand_URDF_description display.launch.py coupled:=False --print > /dev/null
+          ros2 launch CRHand_URDF_description gazebo.launch.py --print > /dev/null
+          echo "Both launch files load"
+
+      - name: Start the RViz view
+        run: |
+          source install/setup.bash
+          URDF_FILE=$PWD/urdf_fix_false.urdf src/CRHand_URDF_description/.github/ci/smoke_test.sh display
+
+      - name: Start the Gazebo simulation
+        run: |
+          source install/setup.bash
+          URDF_FILE=$PWD/urdf_fix_false.urdf src/CRHand_URDF_description/.github/ci/smoke_test.sh gazebo
+
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.ros_distro }}
+          path: |
+            ci_logs/
+            log/
+          if-no-files-found: ignore
