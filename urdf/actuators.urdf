@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!-- Not a model of the hand: a list of the CR Hand actuator inputs, so that
+     joint_state_publisher_gui shows one slider per actuator. Its output
+     (remapped to actuator_states) is turned into the 13 hand joints by
+     cr_hand_coupling. All six are actuator strokes in m (0 - 0.020 = 0 - 20 mm). -->
+<robot name="CRHand_actuators">
+  <link name="actuator_base"/>
+  <link name="index_l"/>
+  <link name="middle_l"/>
+  <link name="ring_l"/>
+  <link name="little_l"/>
+  <link name="thumb_cm_l"/>
+  <link name="thumb_mcp_l"/>
+  <joint name="index" type="prismatic">
+    <parent link="actuator_base"/><child link="index_l"/><axis xyz="1 0 0"/>
+    <limit lower="0.0" upper="0.020" effort="1" velocity="1"/>
+  </joint>
+  <joint name="middle" type="prismatic">
+    <parent link="actuator_base"/><child link="middle_l"/><axis xyz="1 0 0"/>
+    <limit lower="0.0" upper="0.020" effort="1" velocity="1"/>
+  </joint>
+  <joint name="ring" type="prismatic">
+    <parent link="actuator_base"/><child link="ring_l"/><axis xyz="1 0 0"/>
+    <limit lower="0.0" upper="0.020" effort="1" velocity="1"/>
+  </joint>
+  <joint name="little" type="prismatic">
+    <parent link="actuator_base"/><child link="little_l"/><axis xyz="1 0 0"/>
+    <limit lower="0.0" upper="0.020" effort="1" velocity="1"/>
+  </joint>
+  <joint name="thumb_cm" type="prismatic">
+    <parent link="actuator_base"/><child link="thumb_cm_l"/><axis xyz="1 0 0"/>
+    <limit lower="0.0" upper="0.020" effort="1" velocity="1"/>
+  </joint>
+  <joint name="thumb_mcp" type="prismatic">
+    <parent link="actuator_base"/><child link="thumb_mcp_l"/><axis xyz="1 0 0"/>
+    <limit lower="0.0" upper="0.020" effort="1" velocity="1"/>
+  </joint>
+</robot>

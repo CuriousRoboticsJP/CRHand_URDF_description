@@ -116,18 +116,29 @@ def generate_launch_description():
         )
     )
 
-    delay_rqt = RegisterEventHandler(
+    # Stroke sliders (one per actuator) -> cr_hand_coupling -> joint_trajectory_controller.
+    # MP and PIP of each finger move together as on the real hand.
+    with open(os.path.join(share_dir, 'urdf', 'actuators.urdf')) as f:
+        actuators_urdf = f.read()
+    actuator_sliders = Node(
+        package='joint_state_publisher_gui',
+        executable='joint_state_publisher_gui',
+        name='actuator_sliders',
+        parameters=[{'robot_description': actuators_urdf}],
+        remappings=[('joint_states', 'actuator_states'),
+                    ('robot_description', 'actuator_description')],
+    )
+    coupling = Node(
+        package='CRHand_URDF_description',
+        executable='cr_hand_coupling',
+        name='cr_hand_coupling',
+        parameters=[{'mode': 'trajectory', 'use_sim_time': True}],
+        output='screen',
+    )
+    start_sliders_after_controller = RegisterEventHandler(
         event_handler=OnProcessExit(
             target_action=joint_trajectory_controller_spawner,
-            on_exit=[
-                Node(
-                    package='rqt_gui',
-                    executable='rqt_gui',
-                    name='rqt_joint_trajectory',
-                    arguments=['--force-discover'],
-                    output='screen',
-                )
-            ]
+            on_exit=[actuator_sliders, coupling],
         )
     )
 
@@ -139,5 +150,5 @@ def generate_launch_description():
         gz_ros2_bridge,
         start_broadcaster_after_spawn,
         start_controller_after_broadcaster,
-        delay_rqt
+        start_sliders_after_controller
     ])
