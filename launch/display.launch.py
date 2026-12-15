@@ -19,7 +19,8 @@ def generate_launch_description():
 
     gui_arg = DeclareLaunchArgument(
         name='gui',
-        default_value='True'
+        default_value='True',
+        description='Show the joint_state_publisher_gui sliders'
     )
 
     show_gui = LaunchConfiguration('gui')
@@ -56,9 +57,9 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
-        # gui_arg,
-        # robot_state_publisher_node,
-        # joint_state_publisher_node,
-        # joint_state_publisher_gui_node,
+        gui_arg,
+        robot_state_publisher_node,
+        joint_state_publisher_node,
+        joint_state_publisher_gui_node,
         rviz_node
     ])

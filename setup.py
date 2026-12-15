@@ -6,7 +6,7 @@ package_name = 'CRHand_URDF_description'
 
 setup(
     name=package_name,
-    version='0.0.0',
+    version='0.1.0',
     packages=[package_name],
     data_files=[
         ('share/ament_index/resource_index/packages',
@@ -19,9 +19,9 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='author',
-    maintainer_email='todo@todo.com',
-    description='The ' + package_name + ' package',
+    maintainer='Curious Robotics Inc.',
+    maintainer_email='admin@curious-robotics.com',
+    description='URDF description and simulation configuration for the Curious Robotics CR Hand.',
     license='TODO: License declaration',
     tests_require=['pytest'],
     entry_points={

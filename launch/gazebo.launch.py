@@ -1,25 +1,32 @@
+import os
 
+import xacro
+from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription
+from launch.actions import (AppendEnvironmentVariable, IncludeLaunchDescription,
+                            RegisterEventHandler)
+from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
-import os
-import xacro
-from ament_index_python.packages import get_package_share_directory
-from launch.actions import RegisterEventHandler
-from launch.event_handlers import OnProcessExit
+
 
 def generate_launch_description():
 
-    package_name='CRHand_URDF_description'
-    robot_name='CRHand_URDF'
+    package_name = 'CRHand_URDF_description'
+    robot_name = 'CRHand_URDF'
     share_dir = get_package_share_directory(package_name)
-    xacro_file = os.path.join(share_dir, 'urdf', f"{robot_name}.xacro")
+    xacro_file = os.path.join(share_dir, 'urdf', f'{robot_name}.xacro')
 
-    robot_description_config = xacro.process_file(xacro_file)
+    # Weld the hand to the world so it does not fall in the simulation.
+    robot_description_config = xacro.process_file(
+        xacro_file, mappings={'fix_to_world': 'true'})
     robot_urdf = robot_description_config.toxml()
+
+    # Let Gazebo resolve package://CRHand_URDF_description/meshes/... URIs.
+    gz_resource_path = AppendEnvironmentVariable(
+        'GZ_SIM_RESOURCE_PATH', os.path.dirname(share_dir))
 
     # robot_state_publisher node
     robot_state_publisher_node = Node(
@@ -28,21 +35,11 @@ def generate_launch_description():
         name='robot_state_publisher',
         parameters=[
             {'robot_description': robot_urdf},
-            {'use_sim_time':True}
+            {'use_sim_time': True}
         ]
     )
 
-    # joint_state_publisher node
-    joint_state_publisher_node = Node(
-        package='joint_state_publisher',
-        executable='joint_state_publisher',
-        name='joint_state_publisher'
-        parameters=[
-            {'use_sim_time':True}
-        ]
-    )
-
-    # Launch Gazebo Sim (gz sim)
+    # Launch Gazebo Sim (gz sim) with an empty world
     gazebo_sim = IncludeLaunchDescription(
         PythonLaunchDescriptionSource([
             PathJoinSubstitution([
@@ -51,7 +48,7 @@ def generate_launch_description():
                 'gz_sim.launch.py'
             ])
         ]),
-        launch_arguments={'gz_args': '-r --verbose','use_sim_time': 'True'}.items()
+        launch_arguments={'gz_args': '-r -v 4 empty.sdf'}.items()
     )
 
     # Spawn entity in Gazebo Sim
@@ -74,6 +71,18 @@ def generate_launch_description():
         ]
     )
 
+    # Joint states come from joint_state_broadcaster (no joint_state_publisher,
+    # which would publish conflicting zero positions on /joint_states).
+    joint_state_broadcaster_spawner = Node(
+        package='controller_manager',
+        executable='spawner',
+        arguments=[
+            'joint_state_broadcaster',
+            '--param-file',
+            robot_controllers,
+        ],
+    )
+
     joint_trajectory_controller_spawner = Node(
         package='controller_manager',
         executable='spawner',
@@ -84,21 +93,27 @@ def generate_launch_description():
         ],
     )
 
-    joint_state_broadcaster = Node(
-        package='controller_manager',
-        executable='spawner',
-        arguments=[
-            'joint_state_broadcaster',
-            '--param-file',
-            robot_controllers,
-        ],
+    gz_ros2_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        arguments=['/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],
+        output='screen'
     )
 
-    gz_ros2_bridge = Node(
-        package="ros_gz_bridge",
-        executable="parameter_bridge",
-        arguments=['/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock', '/world/default/model/CRHand_URDF/joint_state@sensor_msgs/msg/JointState[gz.msgs.Model', '/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V', '/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist'],
-        remappings=[]
+    # Start the controllers only after the hand has been spawned
+    # (the controller manager lives inside the gz_ros2_control plugin).
+    start_broadcaster_after_spawn = RegisterEventHandler(
+        event_handler=OnProcessExit(
+            target_action=spawn_entity,
+            on_exit=[joint_state_broadcaster_spawner],
+        )
+    )
+
+    start_controller_after_broadcaster = RegisterEventHandler(
+        event_handler=OnProcessExit(
+            target_action=joint_state_broadcaster_spawner,
+            on_exit=[joint_trajectory_controller_spawner],
+        )
     )
 
     delay_rqt = RegisterEventHandler(
@@ -106,24 +121,23 @@ def generate_launch_description():
             target_action=joint_trajectory_controller_spawner,
             on_exit=[
                 Node(
-                    package="rqt_gui",
-                    executable="rqt_gui",
-                    name="rqt_joint_trajectory",
-                    arguments=["--force-discover"],
-                    output="screen",
+                    package='rqt_gui',
+                    executable='rqt_gui',
+                    name='rqt_joint_trajectory',
+                    arguments=['--force-discover'],
+                    output='screen',
                 )
             ]
         )
     )
 
-
     return LaunchDescription([
+        gz_resource_path,
         robot_state_publisher_node,
-        joint_state_publisher_node,
         gazebo_sim,
         spawn_entity,
         gz_ros2_bridge,
-        joint_trajectory_controller_spawner,
-        joint_state_broadcaster,
+        start_broadcaster_after_spawn,
+        start_controller_after_broadcaster,
         delay_rqt
     ])

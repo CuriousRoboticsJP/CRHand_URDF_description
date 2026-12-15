@@ -5,11 +5,23 @@
   <xacro:include filename="$(find CRHand_URDF_description)/urdf/sensors.xacro" />
   <xacro:include filename="$(find CRHand_URDF_description)/urdf/CRHand_URDF.gazebo" />
 
+  <!-- Set fix_to_world:=true to weld base_link to the world (used by gazebo.launch.py
+       so the hand does not fall under gravity). Leave false for RViz and real hardware. -->
+  <xacro:arg name="fix_to_world" default="false"/>
+  <xacro:if value="$(arg fix_to_world)">
+    <link name="world"/>
+    <joint name="world_to_base_link" type="fixed">
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <parent link="world"/>
+      <child link="base_link"/>
+    </joint>
+  </xacro:if>
+
   <link name="base_link">
     <inertial>
       <origin xyz="0.01258814690707233 -0.0014435974218675726 0.0503918095551357" rpy="0 0 0"/>
       <mass value="0.25446350917170585"/>
-      <inertia ixx="0.000334" iyy="0.000291" izz="0.000157" ixy="2e-06" iyz="-1e-06" ixz="-4.3e-05"/>
+      <inertia ixx="0.0003344" iyy="0.0002915" izz="0.0001565" ixy="1.574e-06" iyz="-1.475e-06" ixz="-4.341e-05"/>
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -30,7 +42,7 @@
     <inertial>
       <origin xyz="0.005969301232532965 -1.1637668159009129e-08 0.014039124761224958" rpy="0 0 0"/>
       <mass value="0.0056132869026133975"/>
-      <inertia ixx="1e-06" iyy="1e-06" izz="0.0" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+      <inertia ixx="5.539e-07" iyy="5.797e-07" izz="2.164e-07" ixy="1.469e-13" iyz="1.261e-13" ixz="-1.486e-07"/>
     </inertial>
     <visual>
       <origin xyz="-0.0225 -0.0255 -0.143" rpy="0 0 0"/>
@@ -51,7 +63,7 @@
     <inertial>
       <origin xyz="0.0018671173269007371 -6.394654877072206e-05 0.019160256360538586" rpy="0 0 0"/>
       <mass value="0.007469103826058473"/>
-      <inertia ixx="1e-06" iyy="1e-06" izz="0.0" ixy="0.0" iyz="-0.0" ixz="0.0"/>
+      <inertia ixx="1.042e-06" iyy="1.02e-06" izz="2.951e-07" ixy="3.7e-09" iyz="-4.622e-09" ixz="6.974e-08"/>
     </inertial>
     <visual>
       <origin xyz="-0.0225 -0.0255 -0.103" rpy="0 0 0"/>
@@ -72,7 +84,7 @@
     <inertial>
       <origin xyz="0.005969306165589154 -0.0004907419668455119 0.014031072734458222" rpy="0 0 0"/>
       <mass value="0.005613293082823825"/>
-      <inertia ixx="1e-06" iyy="1e-06" izz="0.0" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+      <inertia ixx="5.539e-07" iyy="5.792e-07" izz="2.168e-07" ixy="5.188e-09" iyz="1.267e-08" ixz="-1.486e-07"/>
     </inertial>
     <visual>
       <origin xyz="-0.02255 -0.005028 -0.148439" rpy="0 0 0"/>
@@ -93,7 +105,7 @@
     <inertial>
       <origin xyz="0.0018671173269007267 -0.0007321109517335212 0.019146106955324732" rpy="0 0 0"/>
       <mass value="0.007469103826058467"/>
-      <inertia ixx="1e-06" iyy="1e-06" izz="0.0" ixy="0.0" iyz="0.0" ixz="0.0"/>
+      <inertia ixx="1.042e-06" iyy="1.019e-06" izz="2.957e-07" ixy="1.265e-09" iyz="2.067e-08" ixz="6.983e-08"/>
     </inertial>
     <visual>
       <origin xyz="-0.02255 -0.006423 -0.108464" rpy="0 0 0"/>
@@ -114,7 +126,7 @@
     <inertial>
       <origin xyz="0.005969308941921617 -0.0009796579832659254 0.014004610375649595" rpy="0 0 0"/>
       <mass value="0.005613296762362794"/>
-      <inertia ixx="1e-06" iyy="1e-06" izz="0.0" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+      <inertia ixx="5.539e-07" iyy="5.779e-07" izz="2.182e-07" ixy="1.037e-08" iyz="2.528e-08" ixz="-1.483e-07"/>
     </inertial>
     <visual>
       <origin xyz="-0.0225 0.015441 -0.144258" rpy="0 0 0"/>
@@ -135,7 +147,7 @@
     <inertial>
       <origin xyz="0.0018671173269007371 -0.0013998528857119361 0.019109183243744582" rpy="0 0 0"/>
       <mass value="0.007469103826058476"/>
-      <inertia ixx="1e-06" iyy="1e-06" izz="0.0" ixy="-0.0" iyz="0.0" ixz="0.0"/>
+      <inertia ixx="1.042e-06" iyy="1.017e-06" izz="2.98e-07" ixy="-1.173e-09" iyz="4.585e-08" ixz="6.984e-08"/>
     </inertial>
     <visual>
       <origin xyz="-0.0225 0.012651 -0.104355" rpy="0 0 0"/>
@@ -156,7 +168,7 @@
     <inertial>
       <origin xyz="0.00596931588920031 -0.0014679280351763552 0.013962179469490604" rpy="0 0 0"/>
       <mass value="0.005613304223205438"/>
-      <inertia ixx="1e-06" iyy="1e-06" izz="0.0" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+      <inertia ixx="5.539e-07" iyy="5.757e-07" izz="2.204e-07" ixy="1.554e-08" iyz="3.777e-08" ixz="-1.478e-07"/>
     </inertial>
     <visual>
       <origin xyz="-0.0225 0.035901 -0.139955" rpy="0 0 0"/>
@@ -177,7 +189,7 @@
     <inertial>
       <origin xyz="0.0018671173269007371 -0.002066831960492427 0.019048663011362793" rpy="0 0 0"/>
       <mass value="0.007469103826058467"/>
-      <inertia ixx="1e-06" iyy="1e-06" izz="0.0" ixy="-0.0" iyz="0.0" ixz="0.0"/>
+      <inertia ixx="1.042e-06" iyy="1.013e-06" izz="3.02e-07" ixy="-3.609e-09" iyz="7.082e-08" ixz="6.975e-08"/>
     </inertial>
     <visual>
       <origin xyz="-0.0225 0.031719 -0.100174" rpy="0 0 0"/>
@@ -198,7 +210,7 @@
     <inertial>
       <origin xyz="-1.5645635322841106e-05 0.043404926936212444 0.027519908601354955" rpy="0 0 0"/>
       <mass value="0.020651833448694434"/>
-      <inertia ixx="1.4e-05" iyy="7e-06" izz="9e-06" ixy="0.0" iyz="-6e-06" ixz="0.0"/>
+      <inertia ixx="1.402e-05" iyy="7.471e-06" izz="8.791e-06" ixy="3.085e-09" iyz="-5.97e-06" ixz="5.418e-09"/>
     </inertial>
     <visual>
       <origin xyz="-0.0225 -0.0545 -0.025" rpy="0 0 0"/>
@@ -219,7 +231,7 @@
     <inertial>
       <origin xyz="0.00034372338269800587 0.015133533891270378 0.003871141534991799" rpy="0 0 0"/>
       <mass value="0.01038907550298277"/>
-      <inertia ixx="1e-06" iyy="1e-06" izz="1e-06" ixy="0.0" iyz="-0.0" ixz="0.0"/>
+      <inertia ixx="1.435e-06" iyy="8.694e-07" izz="8.878e-07" ixy="1.796e-08" iyz="-1.716e-07" ixz="9.321e-09"/>
     </inertial>
     <visual>
       <origin xyz="-0.0225 -0.0255 -0.028" rpy="0 0 0"/>
