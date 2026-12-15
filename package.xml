@@ -8,7 +8,8 @@
   <maintainer email="admin@curious-robotics.com">Curious Robotics Inc.</maintainer>
   <author email="admin@curious-robotics.com">Curious Robotics Inc.</author>
   
-  <license>Proprietary</license>
+  <license file="LICENSE">Apache-2.0</license>
+  <license file="meshes/LICENSE.md">CC-BY-NC-4.0</license>
 
   <depend>xacro</depend>
   <depend>rviz2</depend>

@@ -22,7 +22,7 @@ setup(
     maintainer='Curious Robotics Inc.',
     maintainer_email='admin@curious-robotics.com',
     description='URDF description and simulation configuration for the Curious Robotics CR Hand.',
-    license='TODO: License declaration',
+    license='Apache-2.0 (code); CC-BY-NC-4.0 with an additional permission for CR Hand owners (meshes/)',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
