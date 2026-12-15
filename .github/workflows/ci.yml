@@ -8,10 +8,16 @@ on:
   pull_request:
   workflow_dispatch:
 
+# A newer push to the same branch cancels the older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: ROS 2 ${{ matrix.ros_distro }}
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     container: ros:${{ matrix.ros_distro }}-ros-base
     strategy:
       fail-fast: false
@@ -68,14 +74,21 @@ jobs:
           echo "Both launch files load"
 
       - name: Start the RViz view
+        timeout-minutes: 5
         run: |
           source install/setup.bash
           URDF_FILE=$PWD/urdf_fix_false.urdf src/CRHand_URDF_description/.github/ci/smoke_test.sh display
 
       - name: Start the Gazebo simulation
+        timeout-minutes: 10
         run: |
           source install/setup.bash
           URDF_FILE=$PWD/urdf_fix_false.urdf src/CRHand_URDF_description/.github/ci/smoke_test.sh gazebo
+
+      - name: Show the launch logs
+        if: failure()
+        run: |
+          for f in ci_logs/*.log; do echo "===== $f"; tail -n 300 "$f"; done || true
 
       - name: Keep the logs
         if: always()

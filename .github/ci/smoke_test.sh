@@ -40,20 +40,20 @@ if [ "$mode" = display ]; then
 else
   # The controllers start only after the hand has been spawned in Gazebo.
   active=0
-  for _ in $(seq 1 60); do
-    if ros2 control list_controllers 2> /dev/null > controllers.txt &&
+  for _ in $(seq 1 12); do
+    if timeout 20 ros2 control list_controllers 2> /dev/null > controllers.txt &&
        is_active joint_state_broadcaster && is_active joint_trajectory_controller; then
       active=1
       break
     fi
     sleep 5
-  done
+  done  # 12 tries of up to 25 s
   cat controllers.txt 2> /dev/null || true
-  [ "$active" = 1 ] || fail "controllers did not become active within 300 s"
+  [ "$active" = 1 ] || fail "controllers did not become active within about 5 minutes"
   if [ "$active" = 1 ]; then
     python3 "$here/wait_for_joint_states.py" "$URDF_FILE" 60 || fail "joint_states"
     sleep 10
-    ros2 node list | grep -q cr_hand_coupling || fail "cr_hand_coupling is not running"
+    timeout 20 ros2 node list | grep -q cr_hand_coupling || fail "cr_hand_coupling is not running"
   fi
 fi
 
