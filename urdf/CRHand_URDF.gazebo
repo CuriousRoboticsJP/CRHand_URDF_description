@@ -58,6 +58,45 @@
   <self_collide>true</self_collide>
 </gazebo>
 
+<gazebo reference="link3_0_1">
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>true</self_collide>
+</gazebo>
+
+<gazebo reference="link4_0_1">
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>true</self_collide>
+</gazebo>
+
+<gazebo reference="link5_0_1">
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>true</self_collide>
+</gazebo>
+
+<!-- Spring-loaded passive joints at the bases of the middle, ring and little fingers.
+     The spring holds each finger at its abducted rest position (the upper limit). -->
+<gazebo reference="Revolute 29">
+  <implicitSpringDamper>true</implicitSpringDamper>
+  <springReference>${middle_abduction}</springReference>
+  <springStiffness>${passive_stiffness}</springStiffness>
+</gazebo>
+
+<gazebo reference="Revolute 30">
+  <implicitSpringDamper>true</implicitSpringDamper>
+  <springReference>${ring_abduction}</springReference>
+  <springStiffness>${passive_stiffness}</springStiffness>
+</gazebo>
+
+<gazebo reference="Revolute 31">
+  <implicitSpringDamper>true</implicitSpringDamper>
+  <springReference>${little_abduction}</springReference>
+  <springStiffness>${passive_stiffness}</springStiffness>
+</gazebo>
+
+
 <gazebo reference="link1_3_1">
   <mu1>0.2</mu1>
   <mu2>0.2</mu2>
@@ -74,66 +113,213 @@
 <hardware>
    <plugin>gz_ros2_control/GazeboSimSystem</plugin>
 </hardware>
-<joint name="Revolute 19">
-   <command_interface name="position"/>
-   <state_interface name="position"/>
-   <state_interface name="velocity"/>
-</joint>
-
+<!-- Initial values = all actuators at stroke 0, passive joints at their rest position.
+     Joints moved by the six actuators: the 10 hand joints and the 16 dependent
+     joints (actuator bodies, actuator rods, finger couplers). cr_hand_coupling
+     commands all of them from the actuator strokes, so the linkages stay closed. -->
 <joint name="Revolute 20">
    <command_interface name="position"/>
-   <state_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
    <state_interface name="velocity"/>
 </joint>
-
-<joint name="Revolute 21">
+<joint name="Revolute 19">
    <command_interface name="position"/>
-   <state_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
    <state_interface name="velocity"/>
 </joint>
-
 <joint name="Revolute 22">
    <command_interface name="position"/>
-   <state_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
    <state_interface name="velocity"/>
 </joint>
-
-<joint name="Revolute 23">
+<joint name="Revolute 21">
    <command_interface name="position"/>
-   <state_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
    <state_interface name="velocity"/>
 </joint>
-
 <joint name="Revolute 24">
    <command_interface name="position"/>
-   <state_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
    <state_interface name="velocity"/>
 </joint>
-
-<joint name="Revolute 25">
+<joint name="Revolute 23">
    <command_interface name="position"/>
-   <state_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
    <state_interface name="velocity"/>
 </joint>
-
 <joint name="Revolute 26">
    <command_interface name="position"/>
-   <state_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
    <state_interface name="velocity"/>
 </joint>
-
-<joint name="Revolute 27">
+<joint name="Revolute 25">
    <command_interface name="position"/>
-   <state_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
    <state_interface name="velocity"/>
 </joint>
-
 <joint name="Revolute 28">
    <command_interface name="position"/>
-   <state_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">-0.053875</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="Revolute 27">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.626379</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="index_coupler">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="index_actuator_swing">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="index_actuator_slide">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="middle_coupler">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="middle_actuator_swing">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="middle_actuator_slide">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="ring_coupler">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="ring_actuator_swing">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="ring_actuator_slide">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="little_coupler">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="little_actuator_swing">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="little_actuator_slide">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="thumb_cm_actuator_swing">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">-0.000000</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="thumb_cm_actuator_slide">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">-0.000000</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="thumb_mcp_actuator_swing">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">0.000000</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="thumb_mcp_actuator_slide">
+   <command_interface name="position"/>
+   <state_interface name="position">
+      <param name="initial_value">-0.000000</param>
+   </state_interface>
    <state_interface name="velocity"/>
 </joint>
 
+<!-- Passive joints: state only (no command interface), so joint_state_broadcaster
+     publishes them and robot_state_publisher can place the finger links. -->
+<joint name="Revolute 29">
+   <state_interface name="position">
+      <param name="initial_value">${middle_abduction}</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="Revolute 30">
+   <state_interface name="position">
+      <param name="initial_value">${ring_abduction}</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
+<joint name="Revolute 31">
+   <state_interface name="position">
+      <param name="initial_value">${little_abduction}</param>
+   </state_interface>
+   <state_interface name="velocity"/>
+</joint>
 </ros2_control>
 <gazebo>
 <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
