@@ -64,6 +64,18 @@ jobs:
             xacro "$share/urdf/CRHand_URDF.xacro" fix_to_world:=$fix > "urdf_fix_$fix.urdf"
             check_urdf "urdf_fix_$fix.urdf"
           done
+          # Gazebo (SDF) needs link and joint names to be distinct; URDF does not.
+          python3 - urdf_fix_true.urdf <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          robot = ET.parse(sys.argv[1]).getroot()
+          links = {e.get('name') for e in robot.findall('link')}
+          joints = {e.get('name') for e in robot.findall('joint')}
+          both = sorted(links & joints)
+          if both:
+              sys.exit(f'Names used for both a link and a joint: {both}')
+          print(f'{len(links)} links and {len(joints)} joints, all names distinct')
+          PY
 
       - name: Check the launch files
         run: |

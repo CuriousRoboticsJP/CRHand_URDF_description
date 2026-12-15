@@ -79,7 +79,7 @@ actuator rod and finger coupler, on these dependent joints:
 
 - `<actuator>_actuator_swing`: actuator body on its base pin
 - `<actuator>_actuator_slide`: actuator rod (equals the stroke)
-- `<finger>_coupler`: coupler link of the finger four-bar
+- `<finger>_coupler`: coupler link (`<finger>_coupler_link`) of the finger four-bar
 
 `CRHand_URDF_description/linkage.py` holds tables measured on the Fusion
 model (0.5 mm steps) for all of these joints and interpolates them, so for

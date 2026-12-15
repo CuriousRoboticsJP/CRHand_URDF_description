@@ -61,7 +61,7 @@ if grep -q 'process has died' "$log"; then
   fail "a process died"
 fi
 
-kill -INT -- "-$launch_pid" 2> /dev/null || true
+kill -TERM -- "-$launch_pid" 2> /dev/null || true
 sleep 10
 kill -KILL -- "-$launch_pid" 2> /dev/null || true
 
