@@ -14,6 +14,10 @@ fingers.
 - ROS 2 Jazzy (Ubuntu 24.04)
 - Gazebo Harmonic with `ros_gz` and `gz_ros2_control` (for the simulation only)
 
+ROS 2 Humble (Ubuntu 22.04) with Gazebo Fortress also works. CI builds the
+package and starts the RViz view and the Gazebo simulation on both Jazzy and
+Humble.
+
 ## Quick start
 
 ```bash
