@@ -360,7 +360,7 @@
     </visual>
   </link>
 
-  <link name="index_coupler">
+  <link name="index_coupler_link">
     <inertial>
       <origin xyz="0.00707107 0 0.02" rpy="0 0 0"/>
       <mass value="0.00130806"/>
@@ -405,7 +405,7 @@
     </visual>
   </link>
 
-  <link name="middle_coupler">
+  <link name="middle_coupler_link">
     <inertial>
       <origin xyz="0.00707107 -0.000697989 0.0199878" rpy="0 0 0"/>
       <mass value="0.00130806"/>
@@ -450,7 +450,7 @@
     </visual>
   </link>
 
-  <link name="ring_coupler">
+  <link name="ring_coupler_link">
     <inertial>
       <origin xyz="0.00707107 -0.00139513 0.0199513" rpy="0 0 0"/>
       <mass value="0.00130806"/>
@@ -495,7 +495,7 @@
     </visual>
   </link>
 
-  <link name="little_coupler">
+  <link name="little_coupler_link">
     <inertial>
       <origin xyz="0.00707107 -0.00209057 0.0198904" rpy="0 0 0"/>
       <mass value="0.00130806"/>
@@ -610,7 +610,7 @@
   <joint name="index_coupler" type="revolute">
     <origin xyz="0.0154289 0.0255 0.110071" rpy="0 0 0"/>
     <parent link="base_link"/>
-    <child link="index_coupler"/>
+    <child link="index_coupler_link"/>
     <axis xyz="0 1 0"/>
     <limit lower="-0.0001" upper="1.5709" effort="10.0" velocity="3.0"/>
   </joint>
@@ -666,7 +666,7 @@
   <joint name="middle_coupler" type="revolute">
     <origin xyz="-0.00502107 -0.0023233 0.0665305" rpy="0 0 0"/>
     <parent link="link3_0_1"/>
-    <child link="middle_coupler"/>
+    <child link="middle_coupler_link"/>
     <axis xyz="0 0.999391 0.0348995"/>
     <limit lower="-0.0001" upper="1.5709" effort="10.0" velocity="3.0"/>
   </joint>
@@ -722,7 +722,7 @@
   <joint name="ring_coupler" type="revolute">
     <origin xyz="-0.00507107 -0.00464376 0.0664089" rpy="0 0 0"/>
     <parent link="link4_0_1"/>
-    <child link="ring_coupler"/>
+    <child link="ring_coupler_link"/>
     <axis xyz="0 0.997564 0.0697565"/>
     <limit lower="-0.0001" upper="1.5709" effort="10.0" velocity="3.0"/>
   </joint>
@@ -778,7 +778,7 @@
   <joint name="little_coupler" type="revolute">
     <origin xyz="-0.00507107 -0.00695857 0.0662064" rpy="0 0 0"/>
     <parent link="link5_0_1"/>
-    <child link="little_coupler"/>
+    <child link="little_coupler_link"/>
     <axis xyz="0 0.994522 0.104528"/>
     <limit lower="-0.0001" upper="1.5709" effort="10.0" velocity="3.0"/>
   </joint>

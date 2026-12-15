@@ -1,5 +1,7 @@
 # CRHand_URDF_description
 
+[![CI](https://github.com/CuriousRoboticsJP/CRHand_URDF_description/actions/workflows/ci.yml/badge.svg)](https://github.com/CuriousRoboticsJP/CRHand_URDF_description/actions/workflows/ci.yml)
+
 URDF model, RViz view and Gazebo simulation for the Curious Robotics CR Hand
 (5-fingered robotic hand).
 
@@ -11,6 +13,10 @@ fingers.
 
 - ROS 2 Jazzy (Ubuntu 24.04)
 - Gazebo Harmonic with `ros_gz` and `gz_ros2_control` (for the simulation only)
+
+ROS 2 Humble (Ubuntu 22.04) with Gazebo Fortress also works. CI builds the
+package and starts the RViz view and the Gazebo simulation on both Jazzy and
+Humble.
 
 ## Quick start
 
@@ -77,7 +83,7 @@ actuator rod and finger coupler, on these dependent joints:
 
 - `<actuator>_actuator_swing`: actuator body on its base pin
 - `<actuator>_actuator_slide`: actuator rod (equals the stroke)
-- `<finger>_coupler`: coupler link of the finger four-bar
+- `<finger>_coupler`: coupler link (`<finger>_coupler_link`) of the finger four-bar
 
 `CRHand_URDF_description/linkage.py` holds tables measured on the Fusion
 model (0.5 mm steps) for all of these joints and interpolates them, so for
